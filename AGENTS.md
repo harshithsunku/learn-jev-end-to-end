@@ -28,7 +28,7 @@ agent loop.
 Also: `docs/` + `mkdocs.yml` (the MkDocs Material site published to GitHub Pages by
 `.github/workflows/docs.yml`; `docs/course/*.ipynb` are **symlinks** to the root notebooks, rendered by
 `mkdocs-jupyter`), `app.py` (Gradio playground, the only file that imports gradio), `jobs/email_triage.py` (cron-able job),
-`scripts/doctor.py` (setup check), `scripts/check_notebooks.py` (keyless CI checks), `data/` (committed, labeled
+`scripts/doctor.py` (setup check), `scripts/bench_jev_versions.py` (Jev version vs version, notebook 02's tasks), `scripts/check_notebooks.py` (keyless CI checks), `data/` (committed, labeled
 fixtures).
 
 ## Setup
@@ -86,6 +86,9 @@ When a notebook's results change, update the numbers quoted in `README.md`, `doc
 `docs/use-cases/index.md` and `docs/benchmarks.md`.
 
 ## Editing notebooks
+
+The first code cell of every notebook is the shared **Colab setup** cell: it runs only on Google Colab
+(clone, install, key from Colab Secrets) and is a no-op elsewhere.
 
 Notebooks are committed **with outputs**. After editing one, re-execute it:
 

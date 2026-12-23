@@ -3,8 +3,8 @@
     uv run python scripts/check_notebooks.py
 
 1. Every notebook is valid nbformat.
-2. The shared cells (provider config, helpers, agent loop) are byte-identical in every notebook that has them,
-   so a fix to one is a fix to all. The loop is the teaching device: it must not drift.
+2. The shared cells (Colab setup, provider config, helpers, agent loop) are byte-identical in every notebook
+   that has them, so a fix to one is a fix to all. The loop is the teaching device: it must not drift.
 3. Nothing that looks like an API key is committed anywhere (notebook outputs included).
 4. Notebook code cells compile.
 """
@@ -18,6 +18,7 @@ import nbformat
 ROOT = Path(__file__).resolve().parent.parent
 NOTEBOOKS = sorted(ROOT.glob("[0-9][0-9]_*.ipynb"))
 SHARED = {
+    "colab": "# --- Colab setup: runs only on Google Colab",
     "config": "# --- Provider config: ONE OpenRouter key drives both brains",
     "helpers": "# --- Helpers used in every notebook",
     "loop": "def run_agent(user_query, tools, registry,",

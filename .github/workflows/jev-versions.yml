@@ -1,0 +1,37 @@
+name: Jev version benchmark
+
+# Run by hand from the Actions tab. It uses the same OPENROUTER_API_KEY secret as CI, makes about 480 Jev
+# calls (around a cent) and uploads the table, chart and JSON as an artifact. It never pushes anything.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Jev model ids, oldest (baseline) first"
+        default: "typesafe/jev-1.13,typesafe/jev-1.14,typesafe/jev-1.16"
+      repeats:
+        description: "Runs per version"
+        default: "2"
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      MODELS: ${{ inputs.models }}
+      REPEATS: ${{ inputs.repeats }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.2.0
+      - run: uv sync
+      - name: Benchmark
+        run: uv run python scripts/bench_jev_versions.py --models "$MODELS" --repeats "$REPEATS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jev-versions
+          path: |
+            docs/assets/jev-versions.json
+            docs/assets/jev-versions.png
+            docs/benchmarks.md

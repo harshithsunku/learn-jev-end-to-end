@@ -76,6 +76,56 @@ Notebook 02 also tries three of Jev's documented weak spots: counting, date comp
 Jev got these particular examples right, but TypeSafe's own docs say not to rely on it for them, so the
 course does them in code. See [When not to use Jev](learn/when-not-to-use-jev.md).
 
+## Jev versions: 1.13 vs 1.14 vs 1.16
+
+TypeSafe released **Jev 1.16** on December 16, 2026. It's their first long-term-support model, supported
+through at least December 16, 2028. TypeSafe expects it to be "a strict improvement for almost all use
+cases" but didn't publish benchmarks, so this section measures it with the same questions and the same
+labeled data as the table above. (The run above used `jev-1.13-20260917`.)
+
+[`scripts/bench_jev_versions.py`](https://github.com/harshithsunku/learn-jev-end-to-end/blob/main/scripts/bench_jev_versions.py)
+asks every version tasks A and B, repeats the run to steady the latency numbers, and also counts **how many
+answers the newer version changed**, and whether each change fixed or broke a labeled answer. That last column
+is the one to read before you upgrade a production job: a model can keep the same accuracy and still
+change which items it gets wrong.
+
+<!-- jev-versions:start -->
+Run of 2026-12-23, 2 repeats per version, 4 parallel workers. Accuracy and Brier are averaged over the repeats; latency covers every call; changed answers compare the first repeat.
+
+![Jev versions side by side](assets/jev-versions.png)
+
+| Version | Answered by | A: accuracy | A: Brier ↓ | B: accuracy | p50 latency | p95 latency | $ per 1,000 decisions | Answers changed vs jev-1.13 |
+|---|---|---|---|---|---|---|---|---|
+| **jev-1.13** | `typesafe/jev-1.13-20260917` | 98% | 0.029 | 92% | 114 ms | 174 ms | $0.0188 | baseline |
+| **jev-1.14** | `typesafe/jev-1.14-20261014` | 100% | 0.016 | 92% | 110 ms | 160 ms | $0.0188 | 1 (1 fixed, 0 broke) |
+| **jev-1.16** | `typesafe/jev-1.16-20261216` | 100% | 0.007 | 92% | 123 ms | 171 ms | $0.0094 | 1 (1 fixed, 0 broke) |
+
+Total cost of this run: $0.0075.
+<!-- jev-versions:end -->
+
+**How to read it:**
+
+- **Jev 1.16 is a safe upgrade on this data.** It changed one answer out of 80, a fix, and broke none. Task B
+  didn't move at all: 1.14 and 1.16 picked the same category as 1.13 for all 40 emails, at 92% accuracy.
+- **The one change is the one you'd want.** Text `s040` is a genuine bank one-time-passcode message. Jev 1.13
+  put it at P(scam) = 0.52, just over the line, 1.14 at 0.26, and 1.16 at 0.13.
+- **Calibration got better.** The task A Brier score fell from 0.029 to 0.016 to 0.007. Version 1.16 is more
+  confident *and* right, which closes most of the gap to the LLMs in the table at the top.
+- **Speed didn't change.** All three are within about 10 ms at the median. These calls ran from a GitHub
+  Actions runner, which is why they're faster than the September run above: compare versions within a run,
+  not across runs.
+- **1.16 costs half as much for now.** That's TypeSafe's 50% launch discount, which runs to December 31, 2026.
+  At list price all three cost the same.
+
+```bash
+uv run python scripts/bench_jev_versions.py --dry-run   # the plan and a cost estimate, no calls
+uv run python scripts/bench_jev_versions.py             # about 480 Jev calls, around a cent
+```
+
+The course's default model, `~typesafe/jev-latest`, follows the newest version. The *Answered by* column
+shows the exact snapshot that answered each call. To compare other versions, pass their ids, oldest first:
+`--models typesafe/jev-1.13,typesafe/jev-1.16`.
+
 ## Run it yourself
 
 ```bash
