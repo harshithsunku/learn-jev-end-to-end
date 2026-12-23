@@ -20,6 +20,7 @@
   <img src="https://img.shields.io/badge/use%20cases-13-14b8a6" alt="13 use cases">
   <img src="https://img.shields.io/badge/one%20key-OpenRouter-6f42c1" alt="one OpenRouter key">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e" alt="MIT"></a>
+  <a href="https://colab.research.google.com/github/harshithsunku/learn-jev-end-to-end/blob/main/01_hello_jev.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"></a>
 </p>
 
 ---
@@ -74,6 +75,10 @@ five places:
 
 ## 🚀 Start in 3 steps
 
+> ☁️ **Nothing to install?** Click any **Open in Colab** badge in [the course table](#-the-course). Add your
+> OpenRouter key as a Colab secret named `OPENROUTER_API_KEY` (the key icon on the left), or paste it when
+> asked, and press *Run all*. The first cell fetches the data and the SDKs for you.
+
 **1. Get one [OpenRouter key](https://openrouter.ai/keys).** It works for both Jev and the LLM.
 
 **2. Clone and set up:**
@@ -108,20 +113,20 @@ committed **with real outputs**, so you can read them on GitHub or on the
 
 **Pick a path:** ⏱️ *15 min*: 01 → 02 · 🕐 *1 hour*: 01 → 03 → 04 → 07 · 🏆 *weekend*: all 12
 
-| # | Lesson | What you'll learn | What you'll build |
-|:-:|---|---|---|
-| 01 | [Hello, Jev](01_hello_jev.ipynb) | the three question types, many questions in one call | your first Jev calls, head to head with an LLM |
-| 02 | [Jev vs LLMs](02_jev_vs_llm.ipynb) | accuracy, speed, cost, calibration, and Jev's limits | a fair benchmark and a chart |
-| 03 | [The agent loop + Jev](03_agent_loop_with_jev.ipynb) | the 5 places Jev fits in an agent | an agent that refuses to cut a core network link |
-| 04 | [Email triage job](04_email_triage_job.ipynb) | batch decisions, confidence routing | an inbox triage job that runs on a schedule |
-| 05 | [SMS scam shield](05_sms_scam_shield.ipynb) | layering code rules with Jev | a scam-text checker for your family |
-| 06 | [Code vulnerability hunter](06_code_vuln_hunter.ipynb) | map with Jev, reduce with the LLM | a scanner that found 9/9 planted bugs |
-| 07 | [Guardrails](07_auto_mode_guardrails.ipynb) | action guards, human approval, prompt-injection shields | a shell agent that can't be tricked into leaking data |
-| 08 | [Model and tool router](08_model_and_tool_router.ipynb) | picking the cheapest model and the right tools | a router that cuts cost by about half |
-| 09 | [On-call log triage](09_oncall_log_triage.ipynb) | counting in code, judging with Jev | an incident summary from raw logs |
-| 10 | [RAG relevance and citations](10_rag_relevance_and_citations.ipynb) | filtering sources, checking citations | a docs bot that says "I don't know" |
-| 11 | [Jev as judge](11_jev_as_judge_and_evals.ipynb) | grading answers, eval gates in CI | an eval suite cheap enough for every PR |
-| 12 | [Capstone: ops copilot](12_capstone_ops_copilot.ipynb) | everything together | a copilot that routes 25 mixed items in ~9 s |
+| # | Lesson | What you'll learn | What you'll build | Run it |
+|:-:|---|---|---|:-:|
+| 01 | [Hello, Jev](01_hello_jev.ipynb) | the three question types, many questions in one call | your first Jev calls, head to head with an LLM | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/harshithsunku/learn-jev-end-to-end/blob/main/01_hello_jev.ipynb) |
+| 02 | [Jev vs LLMs](02_jev_vs_llm.ipynb) | accuracy, speed, cost, calibration, and Jev's limits | a fair benchmark and a chart | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/harshithsunku/learn-jev-end-to-end/blob/main/02_jev_vs_llm.ipynb) |
+| 03 | [The agent loop + Jev](03_agent_loop_with_jev.ipynb) | the 5 places Jev fits in an agent | an agent that refuses to cut a core network link | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/harshithsunku/learn-jev-end-to-end/blob/main/03_agent_loop_with_jev.ipynb) |
+| 04 | [Email triage job](04_email_triage_job.ipynb) | batch decisions, confidence routing | an inbox triage job that runs on a schedule | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/harshithsunku/learn-jev-end-to-end/blob/main/04_email_triage_job.ipynb) |
+| 05 | [SMS scam shield](05_sms_scam_shield.ipynb) | layering code rules with Jev | a scam-text checker for your family | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/harshithsunku/learn-jev-end-to-end/blob/main/05_sms_scam_shield.ipynb) |
+| 06 | [Code vulnerability hunter](06_code_vuln_hunter.ipynb) | map with Jev, reduce with the LLM | a scanner that found 9/9 planted bugs | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/harshithsunku/learn-jev-end-to-end/blob/main/06_code_vuln_hunter.ipynb) |
+| 07 | [Guardrails](07_auto_mode_guardrails.ipynb) | action guards, human approval, prompt-injection shields | a shell agent that can't be tricked into leaking data | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/harshithsunku/learn-jev-end-to-end/blob/main/07_auto_mode_guardrails.ipynb) |
+| 08 | [Model and tool router](08_model_and_tool_router.ipynb) | picking the cheapest model and the right tools | a router that cuts cost by about half | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/harshithsunku/learn-jev-end-to-end/blob/main/08_model_and_tool_router.ipynb) |
+| 09 | [On-call log triage](09_oncall_log_triage.ipynb) | counting in code, judging with Jev | an incident summary from raw logs | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/harshithsunku/learn-jev-end-to-end/blob/main/09_oncall_log_triage.ipynb) |
+| 10 | [RAG relevance and citations](10_rag_relevance_and_citations.ipynb) | filtering sources, checking citations | a docs bot that says "I don't know" | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/harshithsunku/learn-jev-end-to-end/blob/main/10_rag_relevance_and_citations.ipynb) |
+| 11 | [Jev as judge](11_jev_as_judge_and_evals.ipynb) | grading answers, eval gates in CI | an eval suite cheap enough for every PR | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/harshithsunku/learn-jev-end-to-end/blob/main/11_jev_as_judge_and_evals.ipynb) |
+| 12 | [Capstone: ops copilot](12_capstone_ops_copilot.ipynb) | everything together | a copilot that routes 25 mixed items in ~9 s | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/harshithsunku/learn-jev-end-to-end/blob/main/12_capstone_ops_copilot.ipynb) |
 
 ## 🛠️ 13 things you'll build
 
