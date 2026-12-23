@@ -219,7 +219,8 @@ docs/                   the docs site (MkDocs Material), published to GitHub Pag
 
 ## 🤝 Contributing
 
-New use cases, fixes and translations are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+New use cases, fixes and translations are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), or pick one of the
+[good first issues](https://github.com/harshithsunku/learn-jev-end-to-end/labels/good%20first%20issue).
 This course is the sequel to [build-your-first-ai-agent](https://github.com/harshithsunku/build-your-first-ai-agent),
 which builds the agent loop that every notebook here reuses.
 

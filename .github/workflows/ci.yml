@@ -49,3 +49,15 @@ jobs:
       - name: Email job
         if: steps.key.outputs.present == 'true'
         run: uv run python jobs/email_triage.py --limit 10
+      - name: Jev version benchmark (1.13 vs 1.14 vs 1.16, about 480 calls, around a cent)
+        if: steps.key.outputs.present == 'true'
+        run: uv run python scripts/bench_jev_versions.py
+      - name: Upload the version benchmark results
+        if: steps.key.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jev-versions
+          path: |
+            docs/assets/jev-versions.json
+            docs/assets/jev-versions.png
+            docs/benchmarks.md
