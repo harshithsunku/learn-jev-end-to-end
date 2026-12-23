@@ -163,7 +163,8 @@ all three models.
 
 **New: Jev 1.16 vs 1.14 vs 1.13.** TypeSafe's first long-term-support Jev shipped on Dec 16, 2026.
 [`scripts/bench_jev_versions.py`](scripts/bench_jev_versions.py) runs the same harness on each version and
-shows which answers changed. [Version results →](https://harshithsunku.github.io/learn-jev-end-to-end/benchmarks/#jev-versions-113-vs-114-vs-116)
+shows which answers changed. On our run, 1.16 kept 1.13's accuracy, fixed the one borderline text it got
+wrong, broke nothing, and had a 4x better Brier score. [Version results →](https://harshithsunku.github.io/learn-jev-end-to-end/benchmarks/#jev-versions-113-vs-114-vs-116)
 
 ## 🧩 Also included
 

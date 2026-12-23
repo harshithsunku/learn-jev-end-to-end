@@ -179,7 +179,7 @@ def chart(models, rows, path):
 
     names = [m.split("/")[-1] for m in models]
     palette = ["#8d99ae", "#5fa8a0", "#2a9d8f", "#1f6f66", "#134e48"]   # oldest grey, newest darkest teal
-    colors = palette[-len(models):] if len(models) <= len(palette) else None
+    colors = [palette[0]] + palette[1 - len(models):] if 1 < len(models) <= len(palette) else None
     fig, ax = plt.subplots(1, 4, figsize=(15, 3.8))
     for a, key, title, fmt in [(ax[0], "acc_a", "A: SMS scam accuracy", "{:.0%}"),
                                (ax[1], "acc_b", "B: 8-way email accuracy", "{:.0%}"),

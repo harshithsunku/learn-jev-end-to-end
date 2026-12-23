@@ -90,8 +90,32 @@ is the one to read before you upgrade a production job: a model can keep the sam
 change which items it gets wrong.
 
 <!-- jev-versions:start -->
-*Not run yet.* Run the script below and it fills in this table and the chart.
+Run of 2026-12-23, 2 repeats per version, 4 parallel workers. Accuracy and Brier are averaged over the repeats; latency covers every call; changed answers compare the first repeat.
+
+![Jev versions side by side](assets/jev-versions.png)
+
+| Version | Answered by | A: accuracy | A: Brier ↓ | B: accuracy | p50 latency | p95 latency | $ per 1,000 decisions | Answers changed vs jev-1.13 |
+|---|---|---|---|---|---|---|---|---|
+| **jev-1.13** | `typesafe/jev-1.13-20260917` | 98% | 0.029 | 92% | 114 ms | 174 ms | $0.0188 | baseline |
+| **jev-1.14** | `typesafe/jev-1.14-20261014` | 100% | 0.016 | 92% | 110 ms | 160 ms | $0.0188 | 1 (1 fixed, 0 broke) |
+| **jev-1.16** | `typesafe/jev-1.16-20261216` | 100% | 0.007 | 92% | 123 ms | 171 ms | $0.0094 | 1 (1 fixed, 0 broke) |
+
+Total cost of this run: $0.0075.
 <!-- jev-versions:end -->
+
+**How to read it:**
+
+- **Jev 1.16 is a safe upgrade on this data.** It changed one answer out of 80, a fix, and broke none. Task B
+  didn't move at all: 1.14 and 1.16 picked the same category as 1.13 for all 40 emails, at 92% accuracy.
+- **The one change is the one you'd want.** Text `s040` is a genuine bank one-time-passcode message. Jev 1.13
+  put it at P(scam) = 0.52, just over the line, 1.14 at 0.26, and 1.16 at 0.13.
+- **Calibration got better.** The task A Brier score fell from 0.029 to 0.016 to 0.007. Version 1.16 is more
+  confident *and* right, which closes most of the gap to the LLMs in the table at the top.
+- **Speed didn't change.** All three are within about 10 ms at the median. These calls ran from a GitHub
+  Actions runner, which is why they're faster than the September run above: compare versions within a run,
+  not across runs.
+- **1.16 costs half as much for now.** That's TypeSafe's 50% launch discount, which runs to December 31, 2026.
+  At list price all three cost the same.
 
 ```bash
 uv run python scripts/bench_jev_versions.py --dry-run   # the plan and a cost estimate, no calls
