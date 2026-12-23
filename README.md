@@ -4,6 +4,8 @@
   </a>
 </p>
 
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
+
 <p align="center">
   <a href="https://harshithsunku.github.io/learn-jev-end-to-end/"><b>📖 Read the docs</b></a> ·
   <a href="#-start-in-3-steps"><b>🚀 Quick start</b></a> ·
