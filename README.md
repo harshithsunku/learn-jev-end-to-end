@@ -161,11 +161,16 @@ Per-class results are in the notebook too: with only 5 emails per class, "person
 all three models.
 [Full benchmark, including where the LLMs did better →](https://harshithsunku.github.io/learn-jev-end-to-end/benchmarks/)
 
+**New: Jev 1.16 vs 1.14 vs 1.13.** TypeSafe's first long-term-support Jev shipped on Dec 16, 2026.
+[`scripts/bench_jev_versions.py`](scripts/bench_jev_versions.py) runs the same harness on each version and
+shows which answers changed. [Version results →](https://harshithsunku.github.io/learn-jev-end-to-end/benchmarks/#jev-versions-113-vs-114-vs-116)
+
 ## 🧩 Also included
 
 - **A web playground** ([`app.py`](app.py)): try every use case in your browser with `uv run --extra ui python app.py`.
 - **A real email job** ([`jobs/email_triage.py`](jobs/email_triage.py)): run it on a schedule against your inbox. It's read-only and never sends mail.
 - **A setup doctor** ([`scripts/doctor.py`](scripts/doctor.py)): tells you exactly what's wrong if something doesn't work.
+- **A Jev version benchmark** ([`scripts/bench_jev_versions.py`](scripts/bench_jev_versions.py)): checks whether a new Jev release is better on your data before you upgrade.
 - **A docs site** ([harshithsunku.github.io/learn-jev-end-to-end](https://harshithsunku.github.io/learn-jev-end-to-end/)) with concepts, guides, a cheat sheet and all 12 notebooks.
 
 ## ❓ FAQ
@@ -207,6 +212,7 @@ all three models.
 app.py                  web playground (Gradio)
 jobs/email_triage.py    scheduled email triage job (read-only IMAP)
 scripts/doctor.py       "is my setup working?"
+scripts/bench_jev_versions.py   old Jev vs new Jev, same harness
 data/                   labeled sample data: emails, texts, tickets, logs, docs, a toy vulnerable app
 docs/                   the docs site (MkDocs Material), published to GitHub Pages
 ```

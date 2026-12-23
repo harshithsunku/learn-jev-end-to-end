@@ -76,6 +76,32 @@ Notebook 02 also tries three of Jev's documented weak spots: counting, date comp
 Jev got these particular examples right, but TypeSafe's own docs say not to rely on it for them, so the
 course does them in code. See [When not to use Jev](learn/when-not-to-use-jev.md).
 
+## Jev versions: 1.13 vs 1.14 vs 1.16
+
+TypeSafe released **Jev 1.16** on December 16, 2026. It's their first long-term-support model, supported
+through at least December 16, 2028. TypeSafe expects it to be "a strict improvement for almost all use
+cases" but didn't publish benchmarks, so this section measures it with the same questions and the same
+labeled data as the table above. (The run above used `jev-1.13-20260917`.)
+
+[`scripts/bench_jev_versions.py`](https://github.com/harshithsunku/learn-jev-end-to-end/blob/main/scripts/bench_jev_versions.py)
+asks every version tasks A and B, repeats the run to steady the latency numbers, and also counts **how many
+answers the newer version changed**, and whether each change fixed or broke a labeled answer. That last column
+is the one to read before you upgrade a production job: a model can keep the same accuracy and still
+change which items it gets wrong.
+
+<!-- jev-versions:start -->
+*Not run yet.* Run the script below and it fills in this table and the chart.
+<!-- jev-versions:end -->
+
+```bash
+uv run python scripts/bench_jev_versions.py --dry-run   # the plan and a cost estimate, no calls
+uv run python scripts/bench_jev_versions.py             # about 480 Jev calls, around a cent
+```
+
+The course's default model, `~typesafe/jev-latest`, follows the newest version. The *Answered by* column
+shows the exact snapshot that answered each call. To compare other versions, pass their ids, oldest first:
+`--models typesafe/jev-1.13,typesafe/jev-1.16`.
+
 ## Run it yourself
 
 ```bash
